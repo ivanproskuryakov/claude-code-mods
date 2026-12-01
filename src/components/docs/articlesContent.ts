@@ -38,6 +38,7 @@ const CLAUDE_SHIP_SLUG = "claude-ship";
 const MARKETPLACE_AUTOUPDATE_SLUG = "marketplace-auto-update-change";
 const SKILL_SHELL_HOOK_SLUG = "preskillshellcommand-hook";
 const MCP_SKILLS_SLUG = "skills-from-mcp-servers";
+const V2_1_333_MODS_SLUG = "claude-code-2-1-333-mods-plugins";
 
 const CODE_MODE: Article = {
   slug: CODE_MODE_SLUG,
@@ -930,5 +931,75 @@ const MCP_SKILLS: Article = {
   ],
 };
 
+const V2_1_333_MODS: Article = {
+  slug: V2_1_333_MODS_SLUG,
+  title: "v2.1.333: mods and built-in plugins",
+  description:
+    "Claude Code v2.1.333 (November 30, 2026) adds a Built-in tab to /plugin and many mod APIs, and moves /compact output to a new door. What changed for mods.",
+  headline: "Claude Code v2.1.333 for mod authors: built-in plugins, new APIs and a /compact change",
+  publishedAt: "2026-12-01",
+  updatedAt: "2026-12-01",
+  checkedAgainstVersion: "2.1.333",
+  relatedSlugs: [BLOCKING_HOOKS_SLUG, EASEL_SLUG],
+  sections: [
+    {
+      id: "built-in-plugins",
+      title: "Built-in plugins you can turn off",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The v2.1.333 changelog (November 30, 2026) says `/plugin` gained a Built-in tab that lists built-in plugins by group. It also says `/stickers`, `/radio`, spinner tips and words, example prompts and the tab-title mark now depend on built-in plugins that you can turn off in `/plugin`.",
+        },
+      ],
+      sources: [SOURCES.changelog],
+    },
+    {
+      id: "breaking-compact",
+      title: "A change that can break a mod: /compact",
+      blocks: [
+        {
+          kind: "callout",
+          tone: "warning",
+          text: "The changelog says the output of `/compact` now reaches `session.append` through door `compaction`, and that mods that matched door `command` will break. If your mod reacts to compaction, check which door it matches.",
+        },
+      ],
+      sources: [SOURCES.changelog],
+    },
+    {
+      id: "new-apis",
+      title: "New mod APIs and options",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The changelog lists these additions for mods. It gives names only, so read the [mods reference](https://code.claude.com/docs/en/plugins/mods/reference) for signatures before relying on one; this article does not describe their behavior beyond the changelog.",
+        },
+        {
+          kind: "list",
+          items: [
+            "`session.state` and `session.load` events, and `$.session.waitUntil`.",
+            "`$.model.stream` and `$.http.stream`.",
+            "Compare-and-set on `$.fs` and `$.store`.",
+            "`ui.key`, and new options on `$.ui.toast` and `$.ui.open` such as `place`, `key`, `priority` and `wait`.",
+            "`$.prompt.submit` accepts `wait: false`, which enters the prompt into the running turn.",
+            "Mods can send records to OpenTelemetry as `claude_code.plugin_event`.",
+          ],
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.modsReference],
+    },
+    {
+      id: "validate",
+      title: "Validation output",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "`claude plugin validate` gained a `Runs` list and, with `--json`, the names a mod registers.",
+        },
+      ],
+      sources: [SOURCES.changelog],
+    },
+  ],
+};
+
 /** Every article, in no particular order: pages sort them with `sortArticlesByNewest`. */
-export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS];
+export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS];
