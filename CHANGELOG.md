@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ### Added
 
+- An article on what Claude Code v2.1.333 (November 30, 2026) changed for mods and plugins: the Built-in tab in `/plugin` and turn-off-able built-in plugins, the `/compact` output moving to door `compaction`, new mod APIs and `claude plugin validate` output, checked against v2.1.333 and citing Anthropic's docs per section.
 - An article on the `PreSkillShellCommand` hook event added in Claude Code v2.1.332 (November 25, 2026), which can log or block the inline shell commands a skill runs as it loads, checked against v2.1.332 and citing Anthropic's docs per section.
 - An article on skills from MCP servers (beta, listed as `server:skill`), covering ignored frontmatter, permissions and the reserved `anthropic-skills` server name, checked against v2.1.332 and citing Anthropic's docs per section.
 - The Code Mode article now notes that v2.1.331 added Code Mode in terminal sessions on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude Platform on AWS, while the docs page still lists them as unsupported; updated and rechecked against v2.1.331.
