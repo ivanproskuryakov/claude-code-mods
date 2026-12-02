@@ -21,6 +21,7 @@ const SOURCES = {
   claudeShip: { label: "Claude Ship", href: `${DOCS}/claude-ship` },
   shipCommand: { label: "Get a pull request ready with /ship and /steward", href: `${DOCS}/ship-command` },
   shipTroubleshooting: { label: "Troubleshoot /ship and /steward", href: `${DOCS}/ship-command-troubleshooting` },
+  codeReviewLocal: { label: "Review locally with /code-review", href: `${DOCS}/code-review-local` },
   codeReview: { label: "Code Review", href: `${DOCS}/code-review` },
   prSteward: { label: "PR Steward", href: `${DOCS}/pr-steward` },
   prStewardSetup: { label: "Set up PR Steward", href: `${DOCS}/pr-steward-setup` },
@@ -39,6 +40,7 @@ const MARKETPLACE_AUTOUPDATE_SLUG = "marketplace-auto-update-change";
 const SKILL_SHELL_HOOK_SLUG = "preskillshellcommand-hook";
 const MCP_SKILLS_SLUG = "skills-from-mcp-servers";
 const V2_1_333_MODS_SLUG = "claude-code-2-1-333-mods-plugins";
+const V2_1_334_SLUG = "claude-code-2-1-334-full-panes-hooks";
 
 const CODE_MODE: Article = {
   slug: CODE_MODE_SLUG,
@@ -1001,5 +1003,68 @@ const V2_1_333_MODS: Article = {
   ],
 };
 
+const V2_1_334: Article = {
+  slug: V2_1_334_SLUG,
+  title: "v2.1.334: full panes and hook changes",
+  description:
+    "Claude Code v2.1.334 (December 1, 2026) lets a mod pane fill the terminal, changes managed PostToolUse rewrites and adds folder-level REVIEW.md to /code-review",
+  headline: "Claude Code v2.1.334: full-size mod panes, a managed PostToolUse change and folder-level REVIEW.md",
+  publishedAt: "2026-12-02",
+  updatedAt: "2026-12-02",
+  checkedAgainstVersion: "2.1.334",
+  relatedSlugs: [V2_1_333_MODS_SLUG, BLOCKING_HOOKS_SLUG],
+  sections: [
+    {
+      id: "full-panes",
+      title: "A mod pane that fills the terminal",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The v2.1.334 changelog (December 1, 2026) says a mod can now use `placement: \"full\"` and `Client` `autoFocus` so its pane fills the terminal in fullscreen mode until the user presses Esc, with its `Client` taking keys from the start. The mods docs describe the `dock` and `inline` placements; the changelog is the source for `full`, so check the [interface guide](https://code.claude.com/docs/en/plugins/mods/interface) for how it is documented before you rely on it.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.modsInterface],
+    },
+    {
+      id: "post-tool-use",
+      title: "Managed PostToolUse rewrites",
+      blocks: [
+        {
+          kind: "callout",
+          tone: "warning",
+          text: "The changelog says that for managed `PostToolUse` hooks, when a tool can't use a rewrite, Claude now gets an error that says so. To keep the rewrite, return the tool's own output shape.",
+        },
+        {
+          kind: "paragraph",
+          text: "The hooks reference says `updatedToolOutput` replaces a tool's output and must match the tool's output shape. It also says `PostToolUse` hooks from managed settings can run after some failed calls, so write them to handle both.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.hooksReference],
+    },
+    {
+      id: "review-md",
+      title: "Folder-level REVIEW.md in /code-review",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "Per the changelog, `/code-review` now supports folder-level `REVIEW.md`: local reviews also follow `REVIEW.md` files in folders above a committed change. The page for local reviews does not describe this yet, so treat the changelog line as the only statement of the behavior.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.codeReviewLocal],
+    },
+    {
+      id: "pricing",
+      title: "More model pricing keys",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The changelog adds `cacheWrite5m`, `cacheWrite1h` and, for Haiku 5.5, `longPrompt` to `modelPricing`, and `cache_write_5m`, `cache_write_1h` and `long_prompt` to gateway `pricing.overrides`. It says the old keys still work.",
+        },
+      ],
+      sources: [SOURCES.changelog],
+    },
+  ],
+};
+
 /** Every article, in no particular order: pages sort them with `sortArticlesByNewest`. */
-export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS];
+export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334];
