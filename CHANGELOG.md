@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ### Added
 
+- An article on Claude Code v2.1.334 (December 1, 2026): mod panes that fill the terminal with `placement: "full"`, the managed `PostToolUse` rewrite error, folder-level `REVIEW.md` in `/code-review` and new `modelPricing` keys, checked against v2.1.334 and citing Anthropic's docs per section.
 - An article on what Claude Code v2.1.333 (November 30, 2026) changed for mods and plugins: the Built-in tab in `/plugin` and turn-off-able built-in plugins, the `/compact` output moving to door `compaction`, new mod APIs and `claude plugin validate` output, checked against v2.1.333 and citing Anthropic's docs per section.
 - An article on the `PreSkillShellCommand` hook event added in Claude Code v2.1.332 (November 25, 2026), which can log or block the inline shell commands a skill runs as it loads, checked against v2.1.332 and citing Anthropic's docs per section.
 - An article on skills from MCP servers (beta, listed as `server:skill`), covering ignored frontmatter, permissions and the reserved `anthropic-skills` server name, checked against v2.1.332 and citing Anthropic's docs per section.
