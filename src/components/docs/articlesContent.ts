@@ -41,6 +41,7 @@ const SKILL_SHELL_HOOK_SLUG = "preskillshellcommand-hook";
 const MCP_SKILLS_SLUG = "skills-from-mcp-servers";
 const V2_1_333_MODS_SLUG = "claude-code-2-1-333-mods-plugins";
 const V2_1_334_SLUG = "claude-code-2-1-334-full-panes-hooks";
+const V2_1_335_SLUG = "claude-code-2-1-335-interrupt-hook";
 
 const CODE_MODE: Article = {
   slug: CODE_MODE_SLUG,
@@ -1066,5 +1067,61 @@ const V2_1_334: Article = {
   ],
 };
 
+const V2_1_335: Article = {
+  slug: V2_1_335_SLUG,
+  title: "v2.1.335: Interrupt hook and mod changes",
+  description:
+    "Claude Code v2.1.335 (December 3, 2026) adds an Interrupt hook event, lets mods call on() in session.start, and adds source and via to session.stop",
+  headline: "Claude Code v2.1.335: an Interrupt hook event, on() inside session.start and more for mods and plugins",
+  publishedAt: "2026-12-03",
+  updatedAt: "2026-12-03",
+  checkedAgainstVersion: "2.1.335",
+  relatedSlugs: [V2_1_334_SLUG, BLOCKING_HOOKS_SLUG],
+  sections: [
+    {
+      id: "interrupt-hook",
+      title: "A new Interrupt hook event",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The v2.1.335 changelog (December 3, 2026) says Claude Code added an `Interrupt` hook event. It fires when a turn is interrupted and says whether a person, another session or the system stopped it. The hooks reference does not list this event yet, so the changelog is the only source for it; check the [hooks reference](https://code.claude.com/docs/en/hooks) for the input fields before you write a hook against it.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.hooksReference],
+    },
+    {
+      id: "mod-events",
+      title: "Mod changes: on() and session.stop",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "Per the changelog, a mod can now call `on()` inside its `session.start` hook, so it can register hooks based on a fetch or an MCP call. It also says the `session.stop` mod event now carries `source` and `via`, which tell you who sent the Stop and how it arrived.",
+        },
+        {
+          kind: "paragraph",
+          text: "The mods events guide says registering `session.start` twice without a matcher makes the module fail to load, so keep everything your mod does at session start in one hook. The guide does not yet describe the new behavior.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.modsEvents],
+    },
+    {
+      id: "plugins",
+      title: "Plugins: cloud sessions and organization flags",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The changelog adds support for cloud sessions loading the plugins and mods in a repository's `.claude/skills`. It warns that a hook that reaches out of its plugin's folder with `../` fails there and can block shell commands. It also adds `requiredByOrganization` to `claude plugin list --json` for plugins your organization requires.",
+        },
+        {
+          kind: "callout",
+          tone: "warning",
+          text: "If a plugin hook uses `../` to reach files outside the plugin folder, the changelog says it fails in cloud sessions and can block shell commands.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.pluginsOrg],
+    },
+  ],
+};
+
 /** Every article, in no particular order: pages sort them with `sortArticlesByNewest`. */
-export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334];
+export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335];
