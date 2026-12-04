@@ -42,6 +42,7 @@ const MCP_SKILLS_SLUG = "skills-from-mcp-servers";
 const V2_1_333_MODS_SLUG = "claude-code-2-1-333-mods-plugins";
 const V2_1_334_SLUG = "claude-code-2-1-334-full-panes-hooks";
 const V2_1_335_SLUG = "claude-code-2-1-335-interrupt-hook";
+const V2_1_336_SLUG = "claude-code-2-1-336-process-open-validate";
 
 const CODE_MODE: Article = {
   slug: CODE_MODE_SLUG,
@@ -1123,5 +1124,65 @@ const V2_1_335: Article = {
   ],
 };
 
+const V2_1_336: Article = {
+  slug: V2_1_336_SLUG,
+  title: "v2.1.336: mod process API, plugin checks",
+  description:
+    "Claude Code v2.1.336 (December 3, 2026) adds $.process.open and view.isScrolledBack for mods, and a claude plugin validate warning for bin/ folders",
+  headline: "Claude Code v2.1.336: $.process.open and view.isScrolledBack for mods, a bin/ warning in plugin validate",
+  publishedAt: "2026-12-04",
+  updatedAt: "2026-12-04",
+  checkedAgainstVersion: "2.1.336",
+  relatedSlugs: [V2_1_335_SLUG, V2_1_334_SLUG],
+  sections: [
+    {
+      id: "mod-apis",
+      title: "Two new mod APIs",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The v2.1.336 changelog (December 3, 2026) lists two additions for mods: `$.process.open`, to hold a long-lived child process, and `view.isScrolledBack`, to tell when the fullscreen transcript is scrolled away from the bottom.",
+        },
+        {
+          kind: "paragraph",
+          text: "The mods reference does not describe either one yet, so the changelog is the only source. Check the [mods reference](https://code.claude.com/docs/en/plugins/mods/reference) for the exact signatures before you rely on them.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.modsReference],
+    },
+    {
+      id: "plugin-validate",
+      title: "claude plugin validate and bin/ folders",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "Per the changelog, `claude plugin validate` now warns about a plugin that has files in its `bin/` folder, which the changelog says claude.ai refuses, and `--strict` now fails on such a plugin.",
+        },
+        {
+          kind: "callout",
+          tone: "warning",
+          text: "If you publish a plugin with files in `bin/` and run `claude plugin validate --strict` in CI, expect it to fail from v2.1.336.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.pluginsOrg],
+    },
+    {
+      id: "managed-settings",
+      title: "Managed hooks and a status line",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The changelog says Claude Code now applies hooks and a status line from settings managed in Anthropic's Enterprise Admin Console, including hooks already saved in the console. It also adds the `allowedAdminConsoleOrgUUIDs` managed setting, which applies an Enterprise Admin Console organization's settings after sign-in and, unlike `forceLoginOrgUUID`, still allows API keys and tokens.",
+        },
+        {
+          kind: "paragraph",
+          text: "It also says managed hooks, managed MCP servers and credential helpers no longer receive an `ANTHROPIC_BASE_URL` that an Enterprise Admin Console organization sets.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.hooksReference],
+    },
+  ],
+};
+
 /** Every article, in no particular order: pages sort them with `sortArticlesByNewest`. */
-export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335];
+export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336];
