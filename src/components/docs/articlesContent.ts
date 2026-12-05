@@ -43,6 +43,7 @@ const V2_1_333_MODS_SLUG = "claude-code-2-1-333-mods-plugins";
 const V2_1_334_SLUG = "claude-code-2-1-334-full-panes-hooks";
 const V2_1_335_SLUG = "claude-code-2-1-335-interrupt-hook";
 const V2_1_336_SLUG = "claude-code-2-1-336-process-open-validate";
+const V2_1_337_SLUG = "claude-code-2-1-337-plugin-install-mod-cards";
 
 const CODE_MODE: Article = {
   slug: CODE_MODE_SLUG,
@@ -1184,5 +1185,71 @@ const V2_1_336: Article = {
   ],
 };
 
+const V2_1_337: Article = {
+  slug: V2_1_337_SLUG,
+  title: "v2.1.337: git installs, mod picture cards",
+  description:
+    "Claude Code v2.1.337 (December 4, 2026) adds /plugin install from a git address, picture cards and scrolling panes for mods, and a built_in hook field",
+  headline: "Claude Code v2.1.337: /plugin install from a git address, picture cards and scrolling panes for mods",
+  publishedAt: "2026-12-05",
+  updatedAt: "2026-12-05",
+  checkedAgainstVersion: "2.1.337",
+  relatedSlugs: [V2_1_336_SLUG, V2_1_335_SLUG],
+  sections: [
+    {
+      id: "plugin-install",
+      title: "Install a plugin from a git address",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The v2.1.337 changelog (December 4, 2026) says `/plugin install <git address>` now works in the terminal: you type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away.",
+        },
+        {
+          kind: "paragraph",
+          text: "The changelog also says `claude plugin configure`, `claude plugin install --config` and `/plugin install` now refuse options for a plugin that your organization blocks, and that a plugin installed by `claude plugin install` in another terminal, or by a SessionStart hook, can be loaded by an open session without `/reload-plugins`.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.pluginsOrg],
+    },
+    {
+      id: "mod-ui",
+      title: "Mod interface additions",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "Per the changelog, mods gain `overflowY=\"scroll\"` for a pane, unbound chords in `ui.key`, a spinner for a running `Progress`, and clickable file paths in a mod's Markdown. In the terminal, a `Button` can now hold `Box` and `Image` elements as one control, which the changelog calls picture cards.",
+        },
+        {
+          kind: "paragraph",
+          text: "It also lists pane improvements: tabs keep their scroll place, tabs that do not fit are counted (`+5 more`), and PgUp and PgDn scroll while a text field has focus. Check the [mods reference](https://code.claude.com/docs/en/plugins/mods/reference) for exact signatures, since the changelog is the only source for these additions.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.modsInterface, SOURCES.modsReference],
+    },
+    {
+      id: "hooks",
+      title: "A built_in field for MCP servers in hooks",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The changelog says the MCP server details that hooks receive now include `built_in`. Claude Desktop sets it on its own servers, some of which run commands or control the computer. A hook that allows or blocks MCP tool calls can use it to tell those servers apart.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.hooksReference],
+    },
+    {
+      id: "skills-background",
+      title: "Run a skill in the background",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "Per the changelog, Desktop, cloud and Remote Control sessions now offer \"Run in background\" for a running skill, except on third-party providers. Setting `background: false` in a skill's frontmatter keeps it in the conversation.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.skills],
+    },
+  ],
+};
+
 /** Every article, in no particular order: pages sort them with `sortArticlesByNewest`. */
-export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336];
+export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337];
