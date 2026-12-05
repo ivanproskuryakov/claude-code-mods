@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ### Added
 
+- An article on Claude Code v2.1.337 (December 4, 2026): `/plugin install` from a git address, picture cards and scrolling panes for mods, the `built_in` field on MCP server details in hooks, and "Run in background" for skills, checked against v2.1.337 and citing Anthropic's docs per section.
 - An article on Claude Code v2.1.336 (December 3, 2026): the `$.process.open` and `view.isScrolledBack` mod APIs, the `claude plugin validate` warning for `bin/` folders, and hooks and a status line from the Enterprise Admin Console, checked against v2.1.336 and citing Anthropic's docs per section.
 - An article on Claude Code v2.1.335 (December 3, 2026): the `Interrupt` hook event, mods calling `on()` inside `session.start`, `source` and `via` on `session.stop`, and cloud sessions loading repository plugins, checked against v2.1.335 and citing Anthropic's docs per section.
 - An article on Claude Code v2.1.334 (December 1, 2026): mod panes that fill the terminal with `placement: "full"`, the managed `PostToolUse` rewrite error, folder-level `REVIEW.md` in `/code-review` and new `modelPricing` keys, checked against v2.1.334 and citing Anthropic's docs per section.
