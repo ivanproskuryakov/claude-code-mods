@@ -1,0 +1,58 @@
+{
+  "slug": "work-address-agent-tracker",
+  "name": "Work Address agent tracker",
+  "kind": "hook",
+  "categories": [
+    "observability"
+  ],
+  "summary": "Records Claude Code turn time for a configured client project.",
+  "description": [
+    "The collector reads Claude Code hook events and queues records for a Work Address project. A successful Stop remains provisional because another hook can continue the turn. Setup requires Node.js 22.16 or later and a project credential."
+  ],
+  "publisher": {
+    "name": "Work Address",
+    "url": "https://github.com/work-address",
+    "kind": "community"
+  },
+  "repositoryUrl": "https://github.com/work-address/dashboard/tree/main/packages/agent-tracker",
+  "license": "MIT",
+  "availability": "source-only",
+  "installCommands": [],
+  "notice": null,
+  "details": [
+    {
+      "label": "Setup",
+      "value": "Install the published agent tracker package, configure a project and merge the supplied hook configuration into Claude Code settings.",
+      "isCommand": false
+    }
+  ],
+  "guide": [],
+  "hooks": [
+    "SessionStart",
+    "UserPromptSubmit",
+    "Stop",
+    "StopFailure",
+    "SessionEnd"
+  ],
+  "tags": [
+    "time-tracking",
+    "client-projects"
+  ],
+  "links": [
+    {
+      "label": "Setup and runtime limits",
+      "url": "https://github.com/work-address/dashboard/blob/main/packages/agent-tracker/SERVER-RUNTIMES.md"
+    },
+    {
+      "label": "Hook configuration",
+      "url": "https://github.com/work-address/dashboard/blob/main/packages/agent-tracker/bridges/hooks/claude-code.json"
+    }
+  ],
+  "stars": null,
+  "isFeatured": false,
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-07",
+    "sourceUrl": "https://github.com/work-address/dashboard/blob/main/packages/agent-tracker/bridges/hooks/claude-code.json"
+  }
+}
