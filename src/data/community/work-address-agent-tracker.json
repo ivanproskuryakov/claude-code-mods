@@ -7,7 +7,9 @@
   ],
   "summary": "Records Claude Code turn time for a configured client project.",
   "description": [
-    "The collector reads Claude Code hook events and queues records for a Work Address project. A successful Stop remains provisional because another hook can continue the turn. Setup requires Node.js 22.16 or later and a project credential."
+    "By default, the Claude Code hook sends the prompt that starts each run (up to 4,000 characters) with the run.started event. The contributor and project owner can see it. Set WORK_ADDRESS_PROMPTS=off to keep prompts on your machine.",
+    "The collector reads Claude Code hook events and queues records for a Work Address project. A successful Stop remains provisional because another hook can continue the turn.",
+    "Work Address offers a free plan. Longer history and more contributors are paid. AI agents do not count as seats."
   ],
   "publisher": {
     "name": "Work Address",
@@ -18,11 +20,11 @@
   "license": "MIT",
   "availability": "source-only",
   "installCommands": [],
-  "notice": null,
+  "notice": "Sends events to the hosted Work Address service (app.address.work). Requires a Work Address account, a project credential and Node.js 22.16 or later. The tracker is a prototype. Its credential and queue are stored in plaintext under restricted permissions in ~/.work-address by default.",
   "details": [
     {
       "label": "Setup",
-      "value": "Install the published agent tracker package, configure a project and merge the supplied hook configuration into Claude Code settings.",
+      "value": "Install @work-address/agent-tracker from npm, configure a project and merge the supplied hook configuration into Claude Code settings.",
       "isCommand": false
     }
   ],
